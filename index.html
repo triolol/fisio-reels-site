@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plano de 5 Reels - Prevenção de Lesões no Futebol</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #000000;
+            --secondary: #ffffff;
+            --accent: #22c55e;
+            --text: #1f2937;
+            --light-bg: #f9fafb;
+            --border: #e5e7eb;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background-color: var(--secondary);
+        }
+
+        /* Header Navigation */
+        header {
+            position: sticky;
+            top: 0;
+            background: var(--primary);
+            color: var(--secondary);
+            padding: 1rem 2rem;
+            z-index: 100;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--accent);
+        }
+
+        nav a {
+            color: var(--secondary);
+            text-decoration: none;
+            margin-left: 2rem;
+            transition: color 0.3s;
+            font-weight: 500;
+        }
+
+        nav a:hover {
+            color: var(--accent);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, #1f2937 100%);
+            color: var(--secondary);
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            margin-bottom: 1rem;
+            font-weight: 800;
+            line-height: 1.2;
+        }
+
+        .hero h1 .accent {
+            color: var(--accent);
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: var(--primary);
+        }
+
+        .btn-primary:hover {
+            background: #16a34a;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(34, 197, 94, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--secondary);
+            border: 2px solid var(--secondary);
+        }
+
+        .btn-secondary:hover {
+            background: var(--secondary);
+            color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* How It Works Section */
+        .how-it-works {
+            padding: 4rem 2rem;
+            background: var(--light-bg);
+        }
+
+        .section-title {
+            font-size: clamp(1.75rem, 4vw, 2.5rem);
+            font-weight: 700;
+            margin-bottom: 3rem;
+            text-align: center;
+            color: var(--primary);
+        }
+
+        .how-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .how-card {
+            background: var(--secondary);
+            padding: 2rem;
+            border-radius: 12px;
+            border-left: 4px solid var(--accent);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .how-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+        }
+
+        .how-card h3 {
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+            font-size: 1.25rem;
+        }
+
+        .how-card p {
+            color: #6b7280;
+            font-size: 0.95rem;
+        }
+
+        /* Videos Section */
+        .videos-section {
+            padding: 4rem 2rem;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .video-card {
+            background: var(--secondary);
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.3s;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .video-card:hover {
+            border-color: var(--accent);
+            box-shadow: 0 12px 24px rgba(34, 197, 94, 0.15);
+            transform: translateY(-8px);
+        }
+
+        .card-header {
+            background: linear-gradient(135deg, var(--primary) 0%, #1f2937 100%);
+            color: var(--secondary);
+            padding: 1.5rem;
+            border-bottom: 4px solid var(--accent);
+        }
+
+        .card-number {
+            display: inline-block;
+            background: var(--accent);
+            color: var(--primary);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .card-header h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .card-idea {
+            color: #a0aec0;
+            font-size: 0.9rem;
+            font-style: italic;
+        }
+
+        .card-body {
+            padding: 1.5rem;
+        }
+
+        .card-section {
+            margin-bottom: 1.5rem;
+        }
+
+        .card-section:last-child {
+            margin-bottom: 0;
+        }
+
+        .card-section h4 {
+            color: var(--primary);
+            font-size: 0.95rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .card-section h4::before {
+            content: '';
+            width: 4px;
+            height: 4px;
+            background: var(--accent);
+            border-radius: 50%;
+        }
+
+        .card-section p {
+            color: #4b5563;
+            font-size: 0.9rem;
+            line-height: 1.6;
+            margin-bottom: 0.5rem;
+        }
+
+        .card-section ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .card-section li {
+            color: #4b5563;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .card-section li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        .hashtags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 0.75rem;
+        }
+
+        .hashtag {
+            background: var(--light-bg);
+            color: var(--accent);
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        /* Checklist Section */
+        .checklist-section {
+            padding: 4rem 2rem;
+            background: var(--light-bg);
+        }
+
+        .checklist-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .checklist-item {
+            background: var(--secondary);
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--accent);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .checklist-item::before {
+            content: '✓';
+            display: block;
+            font-size: 1.5rem;
+            color: var(--accent);
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .checklist-item p {
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary);
+            color: var(--secondary);
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .footer-content p {
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: var(--secondary);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+
+        .footer-credit {
+            font-size: 0.9rem;
+            color: #9ca3af;
+            border-top: 1px solid #374151;
+            padding-top: 1.5rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            nav a {
+                margin-left: 0;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+
+            .hero {
+                padding: 2rem 1rem;
+            }
+
+            .hero h1 {
+                font-size: 1.75rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .how-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .checklist-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .container {
+                padding: 0 1rem;
+            }
+
+            .section-title {
+                font-size: 1.5rem;
+            }
+        }
+
+        /* Scroll to top button */
+        .scroll-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: var(--accent);
+            color: var(--primary);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+            font-size: 1.5rem;
+            font-weight: bold;
+            z-index: 99;
+        }
+
+        .scroll-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .scroll-top:hover {
+            background: #16a34a;
+            transform: translateY(-4px);
+        }
+
+        /* Icon styles */
+        .icon {
+            display: inline-block;
+            width: 24px;
+            height: 24px;
+            margin-right: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Navigation -->
+    <header>
+        <nav>
+            <div class="logo">⚽ FisioReels</div>
+            <div>
+                <a href="#videos">Ver Vídeos</a>
+                <a href="#checklist">Checklist</a>
+                <a href="#footer">Contato</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Plano de <span class="accent">5 Reels</span> (15s)<br>Prevenção de Lesões no Futebol</h1>
+            <p>Vídeos prontos com roteiro, texto na tela e hashtags. Só gravar e postar.</p>
+            <div class="button-group">
+                <button class="btn btn-primary" onclick="document.getElementById('videos').scrollIntoView({behavior: 'smooth'})">Ver os 5 Vídeos</button>
+                <button class="btn btn-secondary" onclick="downloadPDF()">Baixar em PDF</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="how-it-works">
+        <div class="container">
+            <h2 class="section-title">Como Funciona</h2>
+            <div class="how-grid">
+                <div class="how-card">
+                    <h3>📱 Reels Curtos</h3>
+                    <p>Cada vídeo tem apenas 15 segundos. Perfeito para manter a atenção do seu público.</p>
+                </div>
+                <div class="how-card">
+                    <h3>📅 1 por Dia</h3>
+                    <p>Poste um vídeo por dia entre 18h e 20h para máxima visibilidade.</p>
+                </div>
+                <div class="how-card">
+                    <h3>🎯 CTA Forte</h3>
+                    <p>Cada vídeo termina com um chamado à ação: link na bio ou direct.</p>
+                </div>
+                <div class="how-card">
+                    <h3>✍️ Roteiro Pronto</h3>
+                    <p>Tudo está aqui: o que fazer, o que falar e o que escrever na tela.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Videos Section -->
+    <section class="videos-section" id="videos">
+        <div class="container">
+            <h2 class="section-title">Os 5 Vídeos Prontos</h2>
+            <div class="cards-grid">
+                <!-- Card 1 -->
+                <div class="video-card">
+                    <div class="card-header">
+                        <div class="card-number">1</div>
+                        <h3>Prevenção de Joelho</h3>
+                        <p class="card-idea">Dor no joelho + 2 exercícios + chamada pro app</p>
+                    </div>
+                    <div class="card-body">
+                        <div class="card-section">
+                            <h4>Script (15s)</h4>
+                            <ul>
+                                <li><strong>0-2s:</strong> Mostra segurando o joelho</li>
+                                <li><strong>2-5s:</strong> "Se teu joelho dói na pelada, isso aqui vai te salvar."</li>
+                                <li><strong>5-11s:</strong> Mostra 2 exercícios rápidos</li>
+                                <li><strong>11-15s:</strong> "Quer rotina pronta? Tá no link da bio."</li>
+                            </ul>
+                        </div>
+                        <div class="card-section">
+                            <h4>Texto na Tela</h4>
+                            <ul>
+                                <li>"Dor no joelho na pelada?"</li>
+                                <li>"Faz isso 3x por semana."</li>
+                                <li>"Rotina pronta no link da bio."</li>
+                            </ul>
+                        </div>
+                        <div class="card-section">
+                            <h4>Hashtags</h4>
+                            <div class="hashtags">
+                                <span class="hashtag">#FutebolSemDor</span>
+                                <span class="hashtag">#FisioEsportiva</span>
+                                <span class="hashtag">#FisioFloripa</span>
+                                <span class="hashtag">#FutebolSC</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="video-card">
+                    <div class="card-header">
+                        <div class="card-number">2</div>
+                        <h3>Performance Explosiva</h3>
+                        <p class="card-idea">Performance fraca vs performance boa + chamada pro programa</p>
+                    </div>
+                    <div class="card-body">
+                        <div class="card-section">
+                            <h4>Script (15s)</h4>
+                            <ul>
+                                <li><strong>0-2s:</strong> Mostra correndo lento</li>
+                                <li><strong>2-6s:</strong> "Se tu tá travado no jogo, o problema não é só treino."</li>
+                                <li><strong>6-12s:</strong> Mostra 2 drills rápidos</li>
+                                <li><strong>12-15s:</strong> "Quer treino pronto e seguro? Link na bio."</li>
+                            </ul>
+                        </div>
+                        <div class="card-section">
+                            <h4>Texto na Tela</h4>
+                            <ul>
+                                <li>"Tá lento no jogo?"</li>
+                                <li>"Treino certo = mais explosão"</li>
+                                <li>"Programa no link da bio"</li>
+                            </ul>
+                        </div>
+                        <div class="card-section">
+                            <h4>Hashtags</h4>
+                            <div class="hashtags">
+                                <span class="hashtag">#FutebolAmador</span>
+                                <span class="hashtag">#Performance</span>
+                                <span class="hashtag">#FisioEsportiva</span>
+                                <span class="hashtag">#FutebolSC</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="video-card">
+                    <div class="card-header">
+                        <div class="card-number">3</div>
+                        <h3>Tornozelo (Recuperação)</h3>
+                        <p class="card-idea">Tornozelo torcido + dica rápida + chamada pro direct</p>
+                    </div>
+                    <div class="card-body">
+                        <div class="card-section">
+                            <h4>Script (15s)</h4>
+                            <ul>
+                                <li><strong>0-2s:</strong> Mostra o tornozelo com cara de dor</li>
+                                <li><strong>2-6s:</strong> "Torção no tornozelo é a lesão mais comum na pelada."</li>
+                                <li><strong>6-12s:</strong> Mostra 1 técnica simples</li>
+                                <li><strong>12-15s:</strong> "Se quer recuperar rápido, me chama no direct."</li>
+                            </ul>
+                        </div>
+                        <div class="card-section">
+                            <h4>Texto na Tela</h4>
+                            <ul>
+                                <li>"Torção no tornozelo?"</li>
+                                <li>"Faz isso agora"</li>
+                                <li>"Quer acompanhamento? Direct"</li>
+                            </ul>
+                        </div>
+                        <div class="card-section">
+                            <h4>Hashtags</h4>
+                            <div class="hashtags">
+                                <span class="hashtag">#Tornozelo</span>
+                                <span class="hashtag">#FisioEsportiva</span>
+                                <span class="hashtag">#FutebolFloripa</span>
+                                <span class="hashtag">#FutebolSC</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="video-card">
+                    <div class="card-header">
+                        <div class="card-number">4</div>
+                        <h3>Sessão Preventiva (Clínica)</h3>
+                        <p class="card-idea">Vídeo rápido da clínica + 2 cenas de treino + oferta</p>
+                    </div>
+                    <div class="card-body">
+                        <div class="card-section">
+                            <h4>Script (15s)</h4>
+                            <ul>
+                                <li><strong>0-3s:</strong> Mostra a clínica em 1 take</li>
+                                <li><strong>3-6s:</strong> "Fisio não é só quando tá doendo."</li>
+                                <li><strong>6-12s:</strong> Mostra 2 exercícios</li>
+                                <li><strong>12-15s:</strong> "Quer jogar o ano todo sem parar? Link na bio."</li>
+                            </ul>
+                        </div>
+                        <div class="card-section">
+                            <h4>Texto na Tela</h4>
+                            <ul>
+                                <li>"Prevenção de lesão"</li>
+                                <li>"Pra jogar o ano todo"</li>
+                                <li>"Avaliação no link da bio"</li>
+                            </ul>
+                        </div>
+                        <div class="card-section">
+                            <h4>Hashtags</h4>
+                            <div class="hashtags">
+                                <span class="hashtag">#FisioFloripa</span>
+                                <span class="hashtag">#PrevençãoFutebol</span>
+                                <span class="hashtag">#FutebolSC</span>
+                                <span class="hashtag">#Fisioterapia</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 5 -->
+                <div class="video-card">
+                    <div class="card-header">
+                        <div class="card-number">5</div>
+                        <h3>Desafio 7 Dias (Sem Dor)</h3>
+                        <p class="card-idea">Desafio rápido + "dia 1 / dia 7" + chamada pro app</p>
+                    </div>
+                    <div class="card-body">
+                        <div class="card-section">
+                            <h4>Script (15s)</h4>
+                            <ul>
+                                <li><strong>0-1s:</strong> Texto: "DESAFIO 7 DIAS"</li>
+                                <li><strong>1-6s:</strong> "Se tu vive machucando, faz isso comigo por 7 dias."</li>
+                                <li><strong>6-12s:</strong> Mostra 2 exercícios</li>
+                                <li><strong>12-15s:</strong> "Quer a sequência completa? Link na bio."</li>
+                            </ul>
+                        </div>
+                        <div class="card-section">
+                            <h4>Texto na Tela</h4>
+                            <ul>
+                                <li>"Desafio 7 dias"</li>
+                                <li>"Futebol sem dor"</li>
+                                <li>"Rotina completa no link"</li>
+                            </ul>
+                        </div>
+                        <div class="card-section">
+                            <h4>Hashtags</h4>
+                            <div class="hashtags">
+                                <span class="hashtag">#FutebolSemLesão</span>
+                                <span class="hashtag">#FisioEsportiva</span>
+                                <span class="hashtag">#FutebolSC</span>
+                                <span class="hashtag">#FisioFloripa</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Checklist Section -->
+    <section class="checklist-section" id="checklist">
+        <div class="container">
+            <h2 class="section-title">Checklist Rápido para Gravar</h2>
+            <div class="checklist-grid">
+                <div class="checklist-item">
+                    <p>Gravar na vertical</p>
+                </div>
+                <div class="checklist-item">
+                    <p>Usar luz natural</p>
+                </div>
+                <div class="checklist-item">
+                    <p>Texto grande na tela</p>
+                </div>
+                <div class="checklist-item">
+                    <p>Falar olhando pra câmera</p>
+                </div>
+                <div class="checklist-item">
+                    <p>Terminar com CTA</p>
+                </div>
+                <div class="checklist-item">
+                    <p>Postar entre 18h-20h</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="footer">
+        <div class="footer-content">
+            <p><strong>Plano criado para facilitar seu Instagram</strong></p>
+            <p>Tudo pronto. Agora é só gravar e postar!</p>
+            <div class="footer-links">
+                <a href="https://wa.me/" target="_blank">WhatsApp</a>
+                <a href="https://instagram.com/" target="_blank">Instagram</a>
+            </div>
+            <div class="footer-credit">
+                <p>© 2024 Plano de Reels - Fisioterapia Esportiva</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <div class="scroll-top" onclick="scrollToTop()">↑</div>
+
+    <script>
+        // Scroll to top button functionality
+        const scrollTopBtn = document.querySelector('.scroll-top');
+
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                scrollTopBtn.classList.add('show');
+            } else {
+                scrollTopBtn.classList.remove('show');
+            }
+        });
+
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+
+        // Download PDF functionality
+        function downloadPDF() {
+            // Create a simple text-based PDF content
+            const content = `
+PLANO DE 5 REELS (15s) - PREVENÇÃO DE LESÕES NO FUTEBOL
+
+CARD 1 - PREVENÇÃO DE JOELHO
+Ideia: Dor no joelho + 2 exercícios + chamada pro app
+
+Script:
+- 0-2s: Mostra segurando o joelho
+- 2-5s: "Se teu joelho dói na pelada, isso aqui vai te salvar."
+- 5-11s: Mostra 2 exercícios rápidos
+- 11-15s: "Quer rotina pronta? Tá no link da bio."
+
+Texto na tela:
+- "Dor no joelho na pelada?"
+- "Faz isso 3x por semana."
+- "Rotina pronta no link da bio."
+
+Hashtags: #FutebolSemDor #FisioEsportiva #FisioFloripa #FutebolSC
+
+---
+
+CARD 2 - PERFORMANCE EXPLOSIVA
+Ideia: Performance fraca vs performance boa + chamada pro programa
+
+Script:
+- 0-2s: Mostra correndo lento
+- 2-6s: "Se tu tá travado no jogo, o problema não é só treino."
+- 6-12s: Mostra 2 drills rápidos
+- 12-15s: "Quer treino pronto e seguro? Link na bio."
+
+Texto na tela:
+- "Tá lento no jogo?"
+- "Treino certo = mais explosão"
+- "Programa no link da bio"
+
+Hashtags: #FutebolAmador #Performance #FisioEsportiva #FutebolSC
+
+---
+
+CARD 3 - TORNOZELO (RECUPERAÇÃO)
+Ideia: Tornozelo torcido + dica rápida + chamada pro direct
+
+Script:
+- 0-2s: Mostra o tornozelo com cara de dor
+- 2-6s: "Torção no tornozelo é a lesão mais comum na pelada."
+- 6-12s: Mostra 1 técnica simples
+- 12-15s: "Se quer recuperar rápido, me chama no direct."
+
+Texto na tela:
+- "Torção no tornozelo?"
+- "Faz isso agora"
+- "Quer acompanhamento? Direct"
+
+Hashtags: #Tornozelo #FisioEsportiva #FutebolFloripa #FutebolSC
+
+---
+
+CARD 4 - SESSÃO PREVENTIVA (CLÍNICA)
+Ideia: Vídeo rápido da clínica + 2 cenas de treino + oferta
+
+Script:
+- 0-3s: Mostra a clínica em 1 take
+- 3-6s: "Fisio não é só quando tá doendo."
+- 6-12s: Mostra 2 exercícios
+- 12-15s: "Quer jogar o ano todo sem parar? Link na bio."
+
+Texto na tela:
+- "Prevenção de lesão"
+- "Pra jogar o ano todo"
+- "Avaliação no link da bio"
+
+Hashtags: #FisioFloripa #PrevençãoFutebol #FutebolSC #Fisioterapia
+
+---
+
+CARD 5 - DESAFIO 7 DIAS (SEM DOR)
+Ideia: Desafio rápido + "dia 1 / dia 7" + chamada pro app
+
+Script:
+- 0-1s: Texto: "DESAFIO 7 DIAS"
+- 1-6s: "Se tu vive machucando, faz isso comigo por 7 dias."
+- 6-12s: Mostra 2 exercícios
+- 12-15s: "Quer a sequência completa? Link na bio."
+
+Texto na tela:
+- "Desafio 7 dias"
+- "Futebol sem dor"
+- "Rotina completa no link"
+
+Hashtags: #FutebolSemLesão #FisioEsportiva #FutebolSC #FisioFloripa
+
+---
+
+CHECKLIST PARA GRAVAR:
+✓ Gravar na vertical
+✓ Usar luz natural
+✓ Texto grande na tela
+✓ Falar olhando pra câmera
+✓ Terminar com CTA
+✓ Postar entre 18h-20h
+            `;
+
+            // Create blob and download
+            const element = document.createElement('a');
+            element.setAttribute('href', 'data:text/plain;charset=utf-8,' + encodeURIComponent(content));
+            element.setAttribute('download', 'Plano-5-Reels-Fisio.txt');
+            element.style.display = 'none';
+            document.body.appendChild(element);
+            element.click();
+            document.body.removeChild(element);
+
+            alert('Arquivo preparado para download! Você pode copiar o conteúdo e colar em um documento Word ou Google Docs para gerar o PDF.');
+        }
+
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
